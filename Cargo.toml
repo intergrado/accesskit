@@ -24,7 +24,7 @@ categories = ["gui"]
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/AccessKit/accesskit"
-rust-version = "1.87"
+rust-version = "1.89"
 
 [workspace.dependencies]
 hashbrown = { version = "0.17", default-features = false, features = ["default-hasher"] }
@@ -33,3 +33,10 @@ hashbrown = { version = "0.17", default-features = false, features = ["default-h
 lto = true
 opt-level = "z"
 codegen-units = 1
+
+# atspi 0.31 (atspi-common and atspi-proxies 0.15) on zbus 6 is not released yet, so the
+# three crates come from a fork of odilia-app/atspi that holds odilia-app/atspi#391.
+[patch.crates-io]
+atspi = { git = "https://github.com/intergrado/atspi.git", rev = "857595db9841d8901eeb3280d3d7cb5ca9c0fd5a" }
+atspi-common = { git = "https://github.com/intergrado/atspi.git", rev = "857595db9841d8901eeb3280d3d7cb5ca9c0fd5a" }
+atspi-proxies = { git = "https://github.com/intergrado/atspi.git", rev = "857595db9841d8901eeb3280d3d7cb5ca9c0fd5a" }
