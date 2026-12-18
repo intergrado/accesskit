@@ -45,6 +45,7 @@ allow = []
 deny = []
 skip = [
     "bitflags:<2",
+    "getrandom:<0.3",
     "jni-sys:<0.4",
     "linux-raw-sys:<0.12",
     "raw-window-handle:<0.6",
